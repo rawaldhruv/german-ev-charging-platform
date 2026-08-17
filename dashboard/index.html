@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Charge Atlas: an interactive view of Germany's official public EV charging network.">
+  <title>Charge Atlas — Germany EV Charging</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="ev-charge-dashboard">
+  <header class="ev-head">
+    <div class="ev-brand"><div class="ev-eyebrow">Charge Atlas &middot; DE</div><h1>Germany&rsquo;s charging network, mapped.</h1><div class="ev-sub">Official public infrastructure from the Bundesnetzagentur Lades&auml;ulenregister.</div></div>
+    <div class="ev-controls">
+      <button id="ev-back" class="ev-back" type="button" hidden aria-label="Back to all Germany">&larr; All Germany</button>
+      <select id="ev-state-select" aria-label="Bundesland"><option value="Germany">All Germany</option></select>
+      <select id="ev-city-select" aria-label="City" hidden><option value="">All cities</option></select>
+      <div class="ev-metric-switch" role="group" aria-label="Map metric">
+        <button type="button" data-metric="charging_points" aria-pressed="true">Charging points</button>
+        <button type="button" data-metric="fast_points" aria-pressed="false">Fast</button>
+        <button type="button" data-metric="hpc_points" aria-pressed="false">HPC &ge;150 kW</button>
+      </div>
+    </div>
+    <div class="ev-rail-foot">
+      <div class="ev-data-status" id="ev-data-status" role="status" aria-live="polite"><i aria-hidden="true"></i><span>Checking data source</span></div>
+      <span class="ev-data-caption">Dataset snapshot</span>
+      <strong id="ev-data-date">&mdash;</strong>
+      <small><span id="ev-data-summary">Loading current totals&hellip;</span><br>CC BY 4.0 &middot; bundesnetzagentur.de</small>
+    </div>
+  </header>
+  <section class="ev-kpis" aria-label="Key metrics">
+    <div class="ev-kpi"><div class="ev-kpi-label">Charging points</div><div id="ev-kpi-points" class="ev-kpi-value">&mdash;</div><div class="ev-kpi-note">one vehicle at a time</div></div>
+    <div class="ev-kpi"><div class="ev-kpi-label">Stations</div><div id="ev-kpi-stations" class="ev-kpi-value">&mdash;</div><div class="ev-kpi-note">published Ladeeinrichtungen</div></div>
+    <div class="ev-kpi"><div class="ev-kpi-label">Fast points</div><div id="ev-kpi-fast" class="ev-kpi-value">&mdash;</div><div class="ev-kpi-note">official definition: &gt;22 kW</div></div>
+    <div class="ev-kpi"><div class="ev-kpi-label">HPC points</div><div id="ev-kpi-hpc" class="ev-kpi-value">&mdash;</div><div class="ev-kpi-note">project threshold: &ge;150 kW</div></div>
+    <div class="ev-kpi"><div class="ev-kpi-label">Median power</div><div id="ev-kpi-median" class="ev-kpi-value">&mdash;</div><div class="ev-kpi-note">kW per charging point</div></div>
+  </section>
+  <section class="ev-grid">
+    <div class="ev-panel ev-map"><div class="ev-panel-title"><strong id="ev-map-title">Infrastructure by Bundesland</strong><span id="ev-map-label">Charging points</span></div><div class="ev-map-stage"><svg id="ev-map" role="img" aria-label="Germany choropleth map by charging points"></svg><canvas id="ev-city-layer" class="ev-city-canvas" aria-hidden="true"></canvas></div><div class="ev-legend"><span>Lower</span><div class="ev-gradient"></div><span>Higher</span></div><div class="ev-caveat" id="ev-map-note">Register coverage is not exhaustive.</div><div class="ev-tooltip" id="ev-tooltip"></div></div>
+    <div class="ev-panel ev-rank"><div class="ev-panel-title"><strong id="ev-rank-title">Bundesland ranking</strong><span>click a bar to focus</span></div><svg id="ev-ranking" role="img" aria-label="Bundesland ranking chart"></svg></div>
+  </section>
+  <section class="ev-bottom">
+    <div class="ev-panel ev-trend"><div class="ev-panel-title"><strong>Commissioning growth</strong><span id="ev-trend-label">All Germany &middot; monthly and cumulative</span></div><svg id="ev-trend" role="img" aria-label="Monthly and cumulative charging-point growth"></svg></div>
+    <div class="ev-panel"><div class="ev-panel-title"><strong>Leading operators</strong><span id="ev-operator-label">All Germany</span></div><table class="ev-table"><thead><tr><th>Operator</th><th>Points</th><th>Fast</th><th>HPC</th></tr></thead><tbody id="ev-operators"></tbody></table></div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="./dashboard.js"></script>
+</div>
+</body>
+</html>

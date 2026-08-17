@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": {
+    "fact_matches_pipeline_run": true,
+    "quality_matches_pipeline_run": true,
+    "charging_point_key_unique": true,
+    "point_natural_key_unique": true,
+    "all_foreign_keys_resolve": true,
+    "bundesland_metrics_reconcile": true,
+    "station_summary_reconciles": true,
+    "pipeline_reconciliation_delta_zero": true,
+    "raw_source_sha256_matches": true
+  },
+  "counts": {
+    "stations": 115435,
+    "charging_points": 207225,
+    "operators": 11878,
+    "locations": 82082,
+    "connectors": 62,
+    "date_rows": 12353,
+    "quality_issues": 16778,
+    "invalid_foreign_keys": 0,
+    "raw_source_files": 1
+  }
+}

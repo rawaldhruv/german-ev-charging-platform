@@ -1,0 +1,3 @@
+# Core CSV ETL uses the Python standard library.
+# Required only for the optional PostgreSQL load stage:
+psycopg[binary]>=3.2,<4

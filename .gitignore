@@ -1,0 +1,42 @@
+# Local operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.Rhistory
+.ipynb_checkpoints/
+*~
+*.bak
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Python environments, caches and builds
+.venv/
+venv/
+__pycache__/
+.pycache/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Reproducible full-size data products (generated locally by the ETL)
+data/raw/*
+!data/raw/.gitkeep
+data/powerbi/*
+!data/powerbi/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Local runtime artifacts
+*.log
+*.sqlite
+*.sqlite3
+*.pbix

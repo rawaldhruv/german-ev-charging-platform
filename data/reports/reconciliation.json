@@ -1,0 +1,25 @@
+{
+  "source_file": "data/raw/Ladesaeulenregister_BNetzA_2026-07-28.csv",
+  "source_sha256": "18e10299d7af901854a043b03595263dd2beb67cb9d66a8a0be0101ce47780d5",
+  "source_update_date": "2026-07-28",
+  "source_station_rows": 115435,
+  "unique_station_ids": 115435,
+  "missing_station_ids": 0,
+  "declared_charging_points": 207225,
+  "exploded_fact_charging_points": 207225,
+  "charging_point_reconciliation_delta": 0,
+  "operators": 11878,
+  "locations": 82082,
+  "connector_profiles": 62,
+  "quality_issues": 16778,
+  "quality_issues_by_rule": {
+    "DUPLICATE_EVSE_ID": 1661,
+    "OUTSIDE_GERMANY_BBOX": 1,
+    "POSSIBLE_DUPLICATE_STATION": 15116
+  },
+  "quality_issues_by_severity": {
+    "error": 1661,
+    "warning": 15117
+  },
+  "hpc_threshold_kw_project_definition": 150.0
+}
